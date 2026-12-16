@@ -14,6 +14,8 @@ interface UseCaseItem {
   benefits: string[];
   image: string;
   imageAlt: string;
+  imageAspect: string;
+  imagePosition: string;
 }
 
 const USE_CASES: UseCaseItem[] = [
@@ -31,6 +33,8 @@ const USE_CASES: UseCaseItem[] = [
     ],
     image: "/images/podcast-wide.jpg",
     imageAlt: "Two podcast hosts recording in a studio",
+    imageAspect: "aspect-[16/10]",
+    imagePosition: "object-center",
   },
   {
     id: "creators",
@@ -46,6 +50,8 @@ const USE_CASES: UseCaseItem[] = [
     ],
     image: "/images/host-a-portrait.jpg",
     imageAlt: "Creator speaking in a vertical 9:16 frame",
+    imageAspect: "aspect-[4/5]",
+    imagePosition: "object-[50%_18%]",
   },
   {
     id: "editors",
@@ -61,6 +67,8 @@ const USE_CASES: UseCaseItem[] = [
     ],
     image: "/images/host-b-portrait.jpg",
     imageAlt: "Close-up vertical framing of a podcast speaker",
+    imageAspect: "aspect-[4/5]",
+    imagePosition: "object-[50%_22%]",
   },
   {
     id: "marketing",
@@ -74,8 +82,10 @@ const USE_CASES: UseCaseItem[] = [
       "No manual subtitle timing required",
       "Simple browser-based upload and download workflow",
     ],
-    image: "/images/studio-cta-bg.jpg",
-    imageAlt: "Podcast studio setup for brand interviews",
+    image: "/images/story-04-founder-interview.png",
+    imageAlt: "Founder sharing a story during a podcast interview",
+    imageAspect: "aspect-[4/5]",
+    imagePosition: "object-[58%_36%]",
   },
 ];
 
@@ -173,14 +183,23 @@ export function UseCasesSection() {
             </div>
 
             <div className="sm:col-span-5">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-white/15 bg-[#14161A] shadow-2xl">
+              <div
+                className={`group relative w-full overflow-hidden rounded-xl border border-white/15 bg-[#14161A] shadow-xl ${current.imageAspect}`}
+              >
                 <Image
                   src={current.image}
                   alt={current.imageAlt}
                   fill
                   sizes="(max-width: 640px) 100vw, 280px"
-                  className="object-cover object-top transition-opacity duration-300"
+                  className={`object-cover ${current.imagePosition} transition-transform duration-700 ease-out group-hover:scale-[1.035]`}
                 />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08090C]/75 via-transparent to-[#08090C]/10"
+                />
+                <span className="absolute bottom-4 left-4 font-mono text-[10px] font-semibold uppercase tracking-widest text-white/90">
+                  {current.index} · {current.audience}
+                </span>
               </div>
             </div>
           </div>
