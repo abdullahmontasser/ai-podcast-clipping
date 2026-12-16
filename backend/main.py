@@ -162,12 +162,12 @@ def create_vertical_video(
     if vout:
         vout.release()
 
-    ffmpeg_command = (
-        f"ffmpeg -y -i {temp_video_path} -i {audio_path} "
-        f"-c:v h264 -preset fast -crf 23 -c:a aac -b:a 128k "
-        f"{output_path}"
-    )
-    subprocess.run(ffmpeg_command, shell=True, check=True, text=True)
+    ffmpeg_command = [
+        "ffmpeg", "-y", "-i", str(temp_video_path), "-i", str(audio_path),
+        "-c:v", "h264", "-preset", "fast", "-crf", "23",
+        "-c:a", "aac", "-b:a", "128k", str(output_path),
+    ]
+    subprocess.run(ffmpeg_command, check=True, text=True)
 
 
 def create_subtitles_with_ffmpeg(
@@ -259,12 +259,13 @@ def create_subtitles_with_ffmpeg(
 
     subs.save(subtitle_path)
 
-    ffmpeg_cmd = (
-        f'ffmpeg -y -i {clip_video_path} -vf "ass={subtitle_path}" '
-        f"-c:v h264 -preset fast -crf 23 {output_path}"
-    )
+    ffmpeg_cmd = [
+        "ffmpeg", "-y", "-i", clip_video_path,
+        "-vf", f"ass={subtitle_path}",
+        "-c:v", "h264", "-preset", "fast", "-crf", "23", output_path,
+    ]
 
-    subprocess.run(ffmpeg_cmd, shell=True, check=True)
+    subprocess.run(ffmpeg_cmd, check=True)
 
 def patch_numpy_issue():
     """
@@ -324,27 +325,29 @@ def process_clip(
     pyavi_path.mkdir(exist_ok=True)
 
     duration = end_time - start_time
-    cut_command = (
-        f"ffmpeg -i {original_video_path} -ss {start_time} -t {duration} "
-        f"{clip_segment_path}"
-    )
-    subprocess.run(cut_command, shell=True, check=True, capture_output=True, text=True)
+    cut_command = [
+        "ffmpeg", "-i", str(original_video_path), "-ss", str(start_time),
+        "-t", str(duration), str(clip_segment_path),
+    ]
+    subprocess.run(cut_command, check=True, capture_output=True, text=True)
 
-    extract_cmd = f"ffmpeg -i {clip_segment_path} -vn -acodec pcm_s16le -ar 16000 -ac 1 {audio_path}"
-    subprocess.run(extract_cmd, shell=True, check=True, capture_output=True)
+    extract_cmd = [
+        "ffmpeg", "-i", str(clip_segment_path), "-vn", "-acodec", "pcm_s16le",
+        "-ar", "16000", "-ac", "1", str(audio_path),
+    ]
+    subprocess.run(extract_cmd, check=True, capture_output=True)
 
     shutil.copy(clip_segment_path, base_dir / f"{clip_name}.mp4")
     patch_numpy_issue()
-    columbia_command = (
-        f"python Columbia_test.py --videoName {clip_name} "
-        f"--videoFolder {str(base_dir)} "
-        f"--pretrainModel weight/finetuning_TalkSet.model"
-    )
+    columbia_command = [
+        "python", "Columbia_test.py", "--videoName", clip_name,
+        "--videoFolder", str(base_dir), "--pretrainModel",
+        "weight/finetuning_TalkSet.model",
+    ]
 
     columbia_start_time = time.time()
-    # subprocess.run(columbia_command, cwd="/asd", shell=True)
     try:
-        subprocess.run(columbia_command, cwd="/asd", shell=True, check=True)
+        subprocess.run(columbia_command, cwd="/asd", check=True)
     except subprocess.CalledProcessError as e:
         print("Columbia script crashed! Check logs above.")
         raise e
@@ -420,10 +423,11 @@ class AiPodcastClipper:
 
     def transcribe_video(self, base_dir: str, video_path: str) -> str:
         audio_path = base_dir / "audio.wav"
-        extract_cmd = (
-            f"ffmpeg -i {video_path} -vn -acodec pcm_s16le -ar 16000 -ac 1 {audio_path}"
-        )
-        subprocess.run(extract_cmd, shell=True, check=True, capture_output=True)
+        extract_cmd = [
+            "ffmpeg", "-i", str(video_path), "-vn", "-acodec", "pcm_s16le",
+            "-ar", "16000", "-ac", "1", str(audio_path),
+        ]
+        subprocess.run(extract_cmd, check=True, capture_output=True)
 
         print("Starting transcription with WhisperX...")
         start_time = time.time()
@@ -577,9 +581,33 @@ class AiPodcastClipper:
             cleaned_json_string = cleaned_json_string[: -len("```")].strip()
 
         clip_moments = json.loads(cleaned_json_string)
-        if not clip_moments or not isinstance(clip_moments, list):
-            print("Error: Identified moments is not a list")
-            clip_moments = []
+        if not isinstance(clip_moments, list):
+            raise ValueError("Gemini response must be a JSON list")
+
+        audio_duration = max(
+            (segment["end"] for segment in transcript_segments if "end" in segment),
+            default=0,
+        )
+        validated_moments = []
+        for moment in clip_moments:
+            if not isinstance(moment, dict):
+                continue
+            start = moment.get("start")
+            end = moment.get("end")
+            if (
+                isinstance(start, bool) or not isinstance(start, (int, float))
+                or isinstance(end, bool) or not isinstance(end, (int, float))
+            ):
+                continue
+            start, end = float(start), float(end)
+            if (
+                not np.isfinite(start) or not np.isfinite(end)
+                or start < 0 or end <= start or end > audio_duration
+                or end - start < 30 or end - start > 60
+            ):
+                continue
+            validated_moments.append({"start": start, "end": end})
+        clip_moments = validated_moments
 
         print(clip_moments)
 

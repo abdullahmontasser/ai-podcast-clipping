@@ -9,9 +9,13 @@ import { auth } from "~/server/auth";
 import { db } from "~/server/db";
 
 export async function processVideo(uploadedFileId: string) {
-  const uploadedVideo = await db.uploadedFile.findUniqueOrThrow({
+  const session = await auth();
+  if (!session?.user?.id) throw new Error("Unauthorized");
+
+  const uploadedVideo = await db.uploadedFile.findFirst({
     where: {
       id: uploadedFileId,
+      userId: session.user.id,
     },
     select: {
       uploaded: true,
@@ -19,6 +23,8 @@ export async function processVideo(uploadedFileId: string) {
       userId: true,
     },
   });
+
+  if (!uploadedVideo) throw new Error("Upload not found");
 
   if (uploadedVideo.uploaded) return;
 

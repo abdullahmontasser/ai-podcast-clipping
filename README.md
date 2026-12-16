@@ -1,216 +1,178 @@
-# 🎙️ AI Podcast Clipper
+# AI Podcast Clipper
 
-An automated end-to-end SaaS platform that transforms long-form horizontal podcast videos into engaging 9:16 vertical short-form video clips (Shorts, Reels, TikToks) featuring active speaker face-tracking, AI-powered highlight extraction, and dynamic burned-in subtitles.
+I built AI Podcast Clipper to take one of the slowest parts of publishing a podcast—turning a long recording into social clips—and make it a workflow I can run from a web dashboard.
 
----
+Upload a full episode and the app looks for short Q&A moments, reframes them for vertical video, follows the person speaking, and adds subtitles. The goal is a useful first cut that is ready to review, rather than another folder of footage to edit by hand.
 
-## ✨ Features
+This project is also where I’ve been bringing together product engineering and media processing: a Next.js app for the user-facing workflow, and a Python pipeline on Modal for the GPU-heavy work.
 
-- 📹 **Direct S3 Video Uploads:** Fast and secure direct-to-S3 video uploads with presigned URLs (supports MP4 files up to 500MB).
-- 🗣️ **WhisperX Audio Alignment:** High-precision, GPU-accelerated speech-to-text transcription with word-level timestamping.
-- 🧠 **Gemini AI Highlight Extraction:** Automatically identifies compelling Q&A moments and viral story segments (30–60 seconds).
-- 🎯 **Active Speaker Detection (ASD):** Deep learning vision-audio model (S3FD + TalkSet ASD) that tracks active speakers frame-by-frame.
-- 📱 **Dynamic 9:16 Auto-Cropping:** Smart camera cropping centered on the active speaker, or fallback padded blurred background scaling.
-- 💬 **Dynamic Styled Subtitles:** Custom animated word-by-word subtitles burned into vertical video using `pysubs2` with the `Anton` font.
-- ⚡ **Serverless GPU Processing:** Powered by Modal on NVIDIA L40S GPUs with cached models and automatic scaling.
-- 💳 **Stripe Billing & Credit System:** Integrated credit system with automated event-driven workflows managed via Inngest.
-- 🔐 **NextAuth v5 Authentication:** Secure user authentication supporting credentials, email auth, and Prisma ORM session management.
+## What it does
 
----
+- Uploads source video directly from the browser to S3 using a presigned URL.
+- Transcribes English speech with WhisperX and aligns the words to timestamps.
+- Uses Gemini to find non-overlapping Q&A or story segments between 30 and 60 seconds.
+- Detects faces and active speakers with the S3FD and TalkSet-based pipeline.
+- Renders up to five vertical clips per source video, with the crop centered on the active speaker when one is detected.
+- Adds grouped, word-timed subtitles and stores the finished clips in S3.
+- Tracks uploads, clips, and user credits in PostgreSQL, with Stripe checkout for credit packs.
 
-## 🏗️ Architecture & Tech Stack
+## How the system fits together
 
-```
-                       [ Next.js 15 Frontend ]
-                                 │
-           ┌─────────────────────┴─────────────────────┐
-           ▼                                           ▼
- [ PostgreSQL DB (Prisma) ]                    [ AWS S3 Bucket ]
-           ▲                                           │
-           │                                 (S3 Direct Upload)
-    (Status & Clips)                                   │
-           │                                           ▼
-           └────────────── [ Inngest Queue ] ──────────┘
-                                   │
-                           (Trigger Workflow)
-                                   │
-                                   ▼
-                   [ Modal Serverless GPU Service ]
-                     ├─ WhisperX (Speech-to-Text & Word Alignment)
-                     ├─ Google Gemini API (Viral Clip Selection)
-                     ├─ S3FD + ASD Model (Active Speaker Tracking)
-                     └─ OpenCV + FFmpeg (Dynamic Crop & Subtitle Burn)
+The web app handles accounts, uploads, billing, and the dashboard. Inngest coordinates processing so the upload request does not have to do the GPU work itself. Modal runs the actual video pipeline and writes the results back to S3.
+
+```mermaid
+flowchart LR
+    Person([User]) -->|Sign in, choose video| Web[Next.js 15 app]
+    Web <-->|Users, uploads, clips, credits| DB[(PostgreSQL<br/>Prisma)]
+    Web -->|Request presigned URL| S3[(AWS S3)]
+    Person -->|Upload video directly| S3
+    Web -->|process-video-events| Queue[Inngest]
+    Queue -->|Check credits, set status| DB
+    Queue -->|POST s3_key<br/>Bearer token| GPU[Modal GPU endpoint<br/>NVIDIA L40S]
+    GPU -->|Download source| S3
+    GPU --> STT[WhisperX<br/>transcription + alignment]
+    STT --> LLM[Gemini<br/>moment selection]
+    LLM --> Vision[S3FD + active speaker model]
+    Vision --> Render[OpenCV + FFmpeg<br/>vertical crop + subtitles]
+    Render -->|Upload clip files| S3
+    Queue -->|Find clip objects, save records,<br/>deduct credits, update status| DB
+    Web -->|Request signed playback URL| S3
+    Person -->|Watch or download clips| Web
 ```
 
-### **Frontend & API Service**
-- **Framework:** Next.js 15 (App Router, React 19, Server Actions)
-- **Styling & UI:** Tailwind CSS v4, Radix UI Primitives, Lucide Icons
-- **Auth:** NextAuth v5 (`authjs`) with Prisma Adapter & `bcryptjs`
-- **Workflows & Event Queue:** Inngest (`inngest`)
-- **Database:** PostgreSQL managed via Prisma ORM
-- **Billing:** Stripe Checkout API & Webhooks
-- **Cloud Storage:** AWS S3 (`@aws-sdk/client-s3`)
+### A typical run
 
-### **Backend Engine & AI Pipeline**
-- **Platform:** Modal Serverless GPU (`modal.App`) running Python 3.12 on NVIDIA L40S GPU
-- **Speech Recognition:** WhisperX, PyTorch, TorchAudio, CTranslate2
-- **LLM Intelligence:** Google Gemini API (`google-genai` SDK)
-- **Computer Vision & Video Rendering:** OpenCV (`opencv-python`), `ffmpegcv`, FFmpeg, `pysubs2`
-- **Active Speaker Detection:** PyTorch ASD model (S3FD face detector fine-tuned on TalkSet/AVA datasets)
+1. The signed-in user requests an upload URL. The app creates an `UploadedFile` record, then the browser sends the video to S3 without routing its bytes through the Next.js server.
+2. Once the upload finishes, the app sends `process-video-events` to Inngest.
+3. Inngest checks the user's credit balance and updates the upload status. If there are credits, it calls the authenticated Modal endpoint with the source S3 key.
+4. Modal downloads the source, extracts audio, runs WhisperX, and asks Gemini to select moments from the aligned transcript.
+5. For each selected moment (up to five), the pipeline runs active speaker detection, creates a 9:16 render, adds subtitles, and uploads the clip beside the source object in S3.
+6. After Modal returns, Inngest lists objects under the source's S3 prefix, creates clip records, deducts credits based on the clips it found, and marks the upload processed. The dashboard requests signed URLs when a user plays a clip.
 
----
+## The processing pipeline
 
-## 🚀 Getting Started
+The Modal image includes the Python dependencies, FFmpeg, the Anton subtitle font, and the local `backend/asd` model code. WhisperX and its alignment model are loaded when the Modal class starts; the Torch cache is mounted on a Modal volume so model files can be reused between runs.
 
-### Prerequisites
+For each clip, the active-speaker step produces face tracks and scores. The renderer uses the highest-scoring face to choose a horizontal crop in a 1080×1920 frame. When no usable face score is available, it keeps the source image centered over a blurred background. FFmpeg combines the rendered video with audio, then burns in grouped subtitles generated from the transcript word timestamps.
 
-- **Node.js:** v20+ and `npm`
-- **Python:** v3.12+
-- **Modal Account:** For deploying serverless GPU backend jobs ([modal.com](https://modal.com))
-- **PostgreSQL Database:** Local instance or cloud database (Supabase, Neon, Railway)
-- **AWS S3 Bucket:** Configured for CORS direct browser uploads
-- **Google Gemini API Key:** For clip selection ([Google AI Studio](https://aistudio.google.com))
-- **Stripe Account:** For handling payments and credit purchasing
+## Stack
 
----
+| Area | Tools |
+|---|---|
+| Web app | Next.js 15 App Router, React 19, TypeScript, Tailwind CSS |
+| Authentication | NextAuth credentials provider, Prisma adapter |
+| Data | PostgreSQL, Prisma |
+| Uploads and media storage | AWS S3, presigned URLs |
+| Background orchestration | Inngest |
+| GPU processing | Modal, Python 3.12, NVIDIA L40S |
+| Speech and clip selection | WhisperX, Google Gemini API |
+| Speaker detection and rendering | PyTorch, S3FD, OpenCV, FFmpeg, `ffmpegcv`, `pysubs2` |
+| Payments | Stripe Checkout and webhooks |
 
-### Setup Instructions
+## Repository layout
 
-#### 1. Clone Repository & Install Dependencies
+```text
+.
+├── backend/
+│   ├── main.py                 # Modal endpoint and media processing pipeline
+│   ├── requirements.txt        # Python dependencies
+│   └── asd/                    # Active speaker detection model and weights
+├── frontend/
+│   ├── prisma/schema.prisma    # Users, uploads, clips, and auth tables
+│   └── src/
+│       ├── actions/            # Upload, generation, auth, and billing actions
+│       ├── app/                # Landing page, dashboard, and API routes
+│       ├── inngest/            # Background event workflow
+│       └── server/             # Auth and Prisma client setup
+└── package.json               # Root Inngest dependency
+```
+
+## Running it locally
+
+### Requirements
+
+- Node.js 20 or newer and npm
+- Python 3.12
+- PostgreSQL
+- An AWS S3 bucket with CORS rules that allow browser uploads
+- Inngest CLI for local event development
+- A Modal account for the GPU endpoint
+- Gemini and Stripe credentials
+
+### Install and configure
 
 ```bash
-# Clone the repository
-git clone <repository-url>
-cd "ai podcast cliping"
-
-# Install root dependencies
-npm install
-
-# Install Frontend dependencies
 cd frontend
 npm install
+```
 
-# Install Backend dependencies (for local development/testing)
-cd ../backend
+Install the backend dependencies in a Python 3.12 environment:
+
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### 2. Environment Variables Configuration
-
-Create a `.env` file in `./frontend`:
+Create `frontend/.env` and set the values validated in `frontend/src/env.js`:
 
 ```env
-# Database
-DATABASE_URL="postgresql://user:password@localhost:5432/aipodcast"
-
-# Next Auth
-AUTH_SECRET="your-nextauth-secret-key"
-
-# AWS S3 Configuration
-AWS_REGION="us-east-1"
-AWS_ACCESS_KEY_ID="your-aws-access-key-id"
-AWS_SECRET_ACCESS_KEY="your-aws-secret-access-key"
-S3_BUCKET_NAME="ai-podcast-clipper-seniors"
-
-# Inngest Setup
-INNGEST_EVENT_KEY="your-inngest-event-key"
-INNGEST_SIGNING_KEY="your-inngest-signing-key"
-
-# Modal Processing Endpoint
-PROCESS_VIDEO_ENDPOINT="https://<your-modal-username>--ai-podcast-clipper-aipodcastclipper-process-video.modal.run"
-PROCESS_VIDEO_ENDPOINT_AUTH="your-modal-bearer-auth-token"
-
-# Stripe Integration
-STRIPE_SECRET_KEY="sk_test_..."
-STRIPE_WEBHOOK_SECRET="whsec_..."
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY="pk_test_..."
+AUTH_SECRET=
+DATABASE_URL="postgresql://user:password@localhost:5432/ai_podcast_clipper"
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+AWS_REGION=
+S3_BUCKET_NAME=
+PROCESS_VIDEO_ENDPOINT=
+PROCESS_VIDEO_ENDPOINT_AUTH=
+STRIPE_SECRET_KEY=
+STRIPE_SMALL_CREDIT_PACK=
+STRIPE_MEDIUM_CREDIT_PACK=
+STRIPE_LARGE_CREDIT_PACK=
+STRIPE_WEBHOOK_SECRET=
+BASE_URL="http://localhost:3000"
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=
 ```
 
-Create environment secrets inside Modal CLI:
+The Modal secret named `ai-podcast-clipper-secret` needs `GEMINI_API_KEY` and `AUTH_TOKEN`. The token must match `PROCESS_VIDEO_ENDPOINT_AUTH` in the frontend environment. The backend currently uses the `ai-podcast-clipper-seniors` S3 bucket name directly in `backend/main.py`; use that bucket for this version of the pipeline.
 
-```bash
-modal secret create ai-podcast-clipper-secret GEMINI_API_KEY="your-gemini-api-key" AUTH_TOKEN="your-modal-bearer-auth-token"
-```
-
-#### 3. Database Setup
-
-Initialize the database schema using Prisma:
+Push the Prisma schema to your database:
 
 ```bash
 cd frontend
 npx prisma db push
 ```
 
-#### 4. Running Development Servers
+### Start the app
 
-Start the local services:
+Run these in separate terminals:
 
 ```bash
-# 1. Start the Next.js development server
-cd frontend
-npm run dev
+cd frontend && npm run dev
+```
 
-# 2. In a separate terminal, start the Inngest local dev server
-cd frontend
-npm run inngest-dev
+```bash
+cd frontend && npm run inngest-dev
+```
 
-# 3. Deploy or run Modal backend GPU functions
+Deploy the Modal endpoint from the backend directory:
+
+```bash
 cd backend
+modal secret create ai-podcast-clipper-secret GEMINI_API_KEY="..." AUTH_TOKEN="..."
 modal deploy main.py
 ```
 
-Open `http://localhost:3000` in your browser.
+Set `PROCESS_VIDEO_ENDPOINT` to the deployed endpoint URL, then open `http://localhost:3000`.
 
----
+## Current boundaries
 
-## 📂 Directory Structure
+- Clip selection is driven by an English transcript and a Q&A/story prompt. The pipeline loads WhisperX's English alignment model.
+- The endpoint processes a maximum of five moments from one source video per request.
+- Modal is called from an Inngest step and the workflow waits for it to return before it records discovered clip objects.
+- Credit deduction is based on the number of clip objects found under the source S3 prefix, capped by the balance read at the start of the run.
 
-```
-.
-├── backend/                      # Python Serverless GPU Pipeline (Modal)
-│   ├── main.py                   # Modal app definition, WhisperX, ASD, cropping & subtitle pipeline
-│   ├── requirements.txt          # Python GPU packages & libraries
-│   ├── asd/                      # Active Speaker Detection model, neural network & loss definitions
-│   │   ├── ASD.py                # Active Speaker Detector runner
-│   │   ├── Columbia_test.py      # Face tracking and score extraction
-│   │   └── model/                # Neural net encoder, classifier, and S3FD face detector
-│   └── youtube-download.py       # Helper script for downloading YouTube videos via yt-dlp
-│
-├── frontend/                     # Next.js 15 Web Application
-│   ├── prisma/
-│   │   └── schema.prisma         # Database models (User, UploadedFile, Clip, Account, Session)
-│   ├── src/
-│   │   ├── actions/              # Server actions (S3 presigned URLs, Generation, Stripe)
-│   │   ├── app/                  # Next.js App Router (Dashboard, Login, API Webhooks)
-│   │   ├── components/           # UI Components (Dropzone, ClipDisplay, Dashboard)
-│   │   ├── inngest/              # Inngest event functions & background job orchestration
-│   │   ├── lib/                  # Auth helper utilities and Prisma client initialization
-│   │   └── server/               # Auth configuration and database connection instance
-│   └── package.json
-│
-└── package.json                  # Root project configurations
-```
+## License
 
----
-
-## 🔄 Workflow / Event Lifecycle
-
-1. **User Upload:** User selects an MP4 video in the Next.js dashboard. The frontend requests a presigned S3 upload URL (`generateUploadUrl`) and uploads the file directly to S3.
-2. **Event Dispatch:** After successful upload, `processVideo` action fires an event (`process-video-events`) to Inngest.
-3. **Credit Verification & Status Update:** Inngest verifies user credits and marks the video status as `processing`.
-4. **Modal GPU Processing:** Inngest calls Modal's web endpoint `process_video`:
-   - Download video from S3.
-   - Run WhisperX for transcription & word-level forced alignment.
-   - Send transcript to Gemini Flash to select 30-60 second high-interest clips.
-   - Run active speaker face detection (S3FD + TalkSet ASD).
-   - Crop video to 9:16 vertical (1080x1920) centered on speaker face or apply blurred padding.
-   - Render & burn formatted word subtitles onto video.
-   - Upload output clips back to S3.
-5. **Database Update & Credit Deduction:** Inngest queries S3 for generated clips, creates `Clip` records in PostgreSQL, deducts user credits, and sets file status to `processed`.
-6. **Playback & Download:** User views and plays signed URLs of generated vertical clips in the dashboard.
-
----
-
-## 📜 License
-
-This project is open-source and available under the [MIT License](LICENSE).
+The repository includes an MIT license. See [LICENSE](LICENSE).

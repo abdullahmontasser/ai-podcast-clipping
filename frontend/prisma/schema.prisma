@@ -111,3 +111,8 @@ model VerificationToken {
 
     @@unique([identifier, token])
 }
+
+model ProcessedStripeEvent {
+    id String @id
+    processedAt DateTime @default(now())
+}

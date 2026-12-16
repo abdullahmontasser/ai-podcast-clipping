@@ -18,10 +18,17 @@ const PRICE_IDS: Record<PriceId, string> = {
 
 export async function createCheckoutSession(priceId: PriceId) {
   const serverSession = await auth();
+  const userId = serverSession?.user?.id;
+  if (!userId) throw new Error("Unauthorized");
+
+  if (!Object.hasOwn(PRICE_IDS, priceId)) {
+    throw new Error("Invalid credit pack");
+  }
+  const selectedPriceId = PRICE_IDS[priceId];
 
   const user = await db.user.findUniqueOrThrow({
     where: {
-      id: serverSession?.user.id,
+      id: userId,
     },
     select: { stripeCustomerId: true },
   });
@@ -31,7 +38,7 @@ export async function createCheckoutSession(priceId: PriceId) {
   }
 
   const session = await stripe.checkout.sessions.create({
-    line_items: [{ price: PRICE_IDS[priceId], quantity: 1 }],
+    line_items: [{ price: selectedPriceId, quantity: 1 }],
     customer: user.stripeCustomerId,
     mode: "payment",
     success_url: `${env.BASE_URL}/dashboard?success=true`,
