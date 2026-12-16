@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { signOut } from "next-auth/react";
+import { CreditCard, LogOut } from "lucide-react";
+import { BrandMark } from "./brand-mark";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import {
@@ -12,35 +15,20 @@ import {
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "./ui/avatar";
-import { signOut } from "next-auth/react";
 
 const NavHeader = ({ credits, email }: { credits: number; email: string }) => {
   return (
-    <header className="bg-background/60 backdrop-blur-2xl sticky top-0 z-50 flex justify-center border-b border-white/5 shadow-sm transition-all duration-300">
-      <div className="container flex h-20 items-center justify-between px-6 py-2">
-        <Link href="/dashboard" className="flex items-center group">
-          <div className="font-sans text-2xl font-extrabold tracking-tighter flex items-baseline">
-            <span className="text-foreground group-hover:glow-text transition-all duration-300">podcast</span>
-            <span className="text-primary mx-1 animate-pulse">_</span>
-            <span className="text-muted-foreground font-medium tracking-widest uppercase text-[10px] sm:text-xs">clipper</span>
-          </div>
-        </Link>
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <BrandMark href="/dashboard" />
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
-            <Badge
-              variant="secondary"
-              className="h-8 px-3 py-1.5 text-xs font-medium"
-            >
+            <Badge variant="secondary" className="h-8 px-3 font-mono text-xs">
               {credits} credits
             </Badge>
-            <Button
-              variant="outline"
-              size="sm"
-              asChild
-              className="h-8 text-xs font-medium"
-            >
-              <Link href="/dashboard/billing">Buy more</Link>
+            <Button variant="outline" size="sm" asChild>
+              <Link href="/dashboard/billing">Buy credits</Link>
             </Button>
           </div>
 
@@ -48,26 +36,36 @@ const NavHeader = ({ credits, email }: { credits: number; email: string }) => {
             <DropdownMenuTrigger asChild>
               <Button
                 variant="ghost"
-                className="relative h-8 w-8 rounded-full p-0"
+                size="icon"
+                aria-label="Account menu"
+                className="h-8 w-8 rounded-full border border-border p-0"
               >
-                <Avatar>
-                  <AvatarFallback>{email.charAt(0)}</AvatarFallback>
+                <Avatar className="h-8 w-8">
+                  <AvatarFallback className="bg-secondary text-xs font-mono font-semibold text-foreground uppercase">
+                    {email.charAt(0)}
+                  </AvatarFallback>
                 </Avatar>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuLabel>
-                <p className="text-muted-foreground text-xs">{email}</p>
+                <p className="truncate text-xs font-normal text-muted-foreground">
+                  {email}
+                </p>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
-                <Link href="/dashboard/billing">Billing</Link>
+                <Link href="/dashboard/billing">
+                  <CreditCard className="h-4 w-4" />
+                  Billing &amp; credits
+                </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
+                variant="destructive"
                 onClick={() => signOut({ redirectTo: "/login" })}
-                className="text-destructive cursor-pointer"
               >
+                <LogOut className="h-4 w-4" />
                 Sign out
               </DropdownMenuItem>
             </DropdownMenuContent>

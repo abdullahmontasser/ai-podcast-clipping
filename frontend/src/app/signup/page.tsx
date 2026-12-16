@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { BrandMark } from "~/components/brand-mark";
 import { SignupForm } from "~/components/signup-form";
 import { auth } from "~/server/auth";
 
@@ -8,17 +9,19 @@ export default async function Page() {
   const session = await auth();
 
   if (session) {
-    redirect("/dashboard");
+    redirect("/dashboard"); 
   }
 
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10 relative overflow-hidden bg-background">
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-        <div className="h-[30rem] w-[30rem] rounded-full bg-primary/10 blur-[120px]" />
-      </div>
-      <div className="relative z-10 w-full max-w-sm">
-        <SignupForm />
-      </div>
+    <div className="relative flex min-h-svh w-full flex-col bg-background studio-grid">
+      <header className="mx-auto flex h-16 w-full max-w-6xl items-center px-4 sm:px-6">
+        <BrandMark href="/" />
+      </header>
+      <main className="flex flex-1 items-center justify-center p-6 md:p-10">
+        <div className="w-full max-w-sm">
+          <SignupForm />
+        </div>
+      </main>
     </div>
   );
 }

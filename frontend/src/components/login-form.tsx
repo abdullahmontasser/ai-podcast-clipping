@@ -53,7 +53,7 @@ export function LoginForm({
         router.push("/dashboard");
       }
     } catch {
-      setError("An unexpected error occured");
+      setError("An unexpected error occurred.");
     } finally {
       setIsSubmitting(false);
     }
@@ -63,57 +63,67 @@ export function LoginForm({
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card>
         <CardHeader>
-          <CardTitle className="text-2xl">Login</CardTitle>
+          <CardTitle className="text-xl">Sign in</CardTitle>
           <CardDescription>
-            Enter your email below to log in to your account
+            Enter your email and password to open your workspace
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit(onSubmit)}>
-            <div className="flex flex-col gap-6">
+          <form onSubmit={handleSubmit(onSubmit)} noValidate>
+            <div className="flex flex-col gap-5">
               <div className="grid gap-2">
                 <Label htmlFor="email">Email</Label>
                 <Input
                   id="email"
                   type="email"
-                  placeholder="m@example.com"
+                  placeholder="you@example.com"
+                  autoComplete="email"
                   required
+                  aria-invalid={Boolean(errors.email)}
                   {...register("email")}
                 />
                 {errors.email && (
-                  <p className="text-sm text-red-500">{errors.email.message}</p>
+                  <p className="text-xs text-red-300" role="alert">
+                    {errors.email.message}
+                  </p>
                 )}
               </div>
               <div className="grid gap-2">
-                <div className="flex items-center">
-                  <Label htmlFor="password">Password</Label>
-                </div>
+                <Label htmlFor="password">Password</Label>
                 <Input
                   id="password"
                   type="password"
+                  autoComplete="current-password"
                   required
+                  aria-invalid={Boolean(errors.password)}
                   {...register("password")}
                 />
                 {errors.password && (
-                  <p className="text-sm text-red-500">
+                  <p className="text-xs text-red-300" role="alert">
                     {errors.password.message}
                   </p>
                 )}
               </div>
 
               {error && (
-                <p className="rounded-md border border-destructive/20 bg-destructive/10 p-3 text-sm text-destructive-foreground">
+                <p
+                  role="alert"
+                  className="rounded-md border border-destructive/40 bg-destructive/15 px-3 py-2.5 text-sm text-red-200"
+                >
                   {error}
                 </p>
               )}
 
               <Button type="submit" className="w-full" disabled={isSubmitting}>
-                {isSubmitting ? "Logging in..." : "Log in"}
+                {isSubmitting ? "Signing in..." : "Sign in"}
               </Button>
             </div>
-            <div className="mt-8 text-center text-sm text-muted-foreground">
+            <div className="mt-6 text-center text-sm text-muted-foreground">
               Don&apos;t have an account?{" "}
-              <Link href="/signup" className="text-primary hover:text-primary/80 font-medium transition-colors underline-offset-4 hover:underline">
+              <Link
+                href="/signup"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+              >
                 Sign up
               </Link>
             </div>

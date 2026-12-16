@@ -12,7 +12,7 @@ function Tabs({
   return (
     <TabsPrimitive.Root
       data-slot="tabs"
-      className={cn("flex flex-col gap-2", className)}
+      className={cn("flex flex-col gap-4", className)}
       {...props}
     />
   )
@@ -26,7 +26,7 @@ function TabsList({
     <TabsPrimitive.List
       data-slot="tabs-list"
       className={cn(
-        "bg-secondary/40 text-muted-foreground inline-flex h-12 w-fit items-center justify-center rounded-xl p-1 backdrop-blur-sm border border-white/5 shadow-inner",
+        "bg-card text-muted-foreground inline-flex h-10 w-fit items-center justify-center rounded-md p-1 border border-border",
         className
       )}
       {...props}
@@ -42,7 +42,7 @@ function TabsTrigger({
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "data-[state=active]:bg-card/80 data-[state=active]:text-primary focus-visible:border-primary focus-visible:ring-primary/40 text-muted-foreground hover:text-foreground inline-flex h-full flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-bold whitespace-nowrap transition-all duration-300 focus-visible:ring-[3px] focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 data-[state=active]:shadow-[0_0_15px_rgba(124,58,237,0.15)] data-[state=active]:border-white/10 dark:data-[state=active]:bg-background/60 border border-transparent [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 hover:bg-white/5",
+        "data-[state=active]:bg-secondary data-[state=active]:text-foreground data-[state=active]:border-border focus-visible:border-primary focus-visible:ring-primary/30 text-muted-foreground hover:text-foreground inline-flex h-full flex-1 items-center justify-center gap-2 rounded-sm px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors duration-150 focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 border border-transparent [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 cursor-pointer",
         className
       )}
       {...props}

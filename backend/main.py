@@ -458,9 +458,8 @@ class AiPodcastClipper:
         return json.dumps(segments)
 
     def identify_moments(self, transcript: dict):
-        response = self.gemini_client.models.generate_content(
-            model="models/gemini-flash-latest",
-            contents="""
+        prompt = (
+            """
     This is a podcast video transcript consisting of word, along with each words's start and end time. I am looking to create clips between a minimum of 30 and maximum of 60 seconds long. The clip should never exceed 60 seconds.
 
     Your task is to find and extract stories, or question and their corresponding answers from the transcript.
@@ -481,10 +480,63 @@ class AiPodcastClipper:
     If there are no valid clips to extract, the output should be an empty list [], in JSON format. Also readable by json.loads() in Python.
 
     The transcript is as follows:\n\n"""
-            + str(transcript),
+            + str(transcript)
         )
-        print(f"Identified moments response: ${response.text}")
-        return response.text
+
+        # Discover available models dynamically from the Gemini API
+        preferred_candidates = [
+            "gemini-2.5-flash",
+            "gemini-2.5-flash-lite",
+            "gemini-2.0-flash",
+            "gemini-2.5-pro",
+            "gemini-1.5-flash",
+        ]
+
+        candidate_models = []
+        try:
+            available_flash_models = []
+            for m in self.gemini_client.models.list():
+                m_name = (
+                    m.name.replace("models/", "")
+                    if hasattr(m, "name") and m.name
+                    else ""
+                )
+                actions = getattr(m, "supported_actions", []) or []
+                if not actions or "generateContent" in actions:
+                    if m_name in preferred_candidates and m_name not in candidate_models:
+                        candidate_models.append(m_name)
+                    elif "flash" in m_name:
+                        available_flash_models.append(m_name)
+            for m_name in available_flash_models:
+                if m_name not in candidate_models:
+                    candidate_models.append(m_name)
+        except Exception as e:
+            print(f"Could not dynamically list Gemini models: {e}")
+
+        # Fallback to preferred list if dynamic lookup returned none
+        if not candidate_models:
+            candidate_models = preferred_candidates
+
+        print(f"Candidate Gemini models for extraction: {candidate_models}")
+
+        last_error = None
+        for model_name in candidate_models:
+            for attempt in range(3):
+                try:
+                    print(f"Calling Gemini ({model_name}), attempt {attempt + 1}...")
+                    response = self.gemini_client.models.generate_content(
+                        model=model_name,
+                        contents=prompt,
+                    )
+                    if response and response.text:
+                        print(f"Identified moments response from {model_name}: {response.text}")
+                        return response.text
+                except Exception as e:
+                    last_error = e
+                    print(f"Gemini call to {model_name} failed (attempt {attempt + 1}): {e}")
+                    time.sleep(2 * (attempt + 1))
+
+        raise RuntimeError(f"All Gemini models and retries failed: {last_error}")
 
     @modal.fastapi_endpoint(method="POST")
     def process_video(

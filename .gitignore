@@ -10,3 +10,10 @@ node_modules/
 *.mov
 *.avi
 *.mkv
+*.part
+# Temporary video files
+*.part
+backend/.temp_*
+
+# macOS
+.DS_Store

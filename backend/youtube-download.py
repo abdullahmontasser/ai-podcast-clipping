@@ -2,20 +2,20 @@ import subprocess
 import os
 
 # Configuration
-url = "https://www.youtube.com/watch?v=pJ0auP7dbcY"
-output_name = "yasser_alhazimi_20min.mp4"
-start_time = "00:00:00"
-end_time = "00:20:00"
+url = "https://youtu.be/8dHEG7WxR4c?si=AtAHo6iAy_umhih5"
+output_name = "test.mp4"
+start_time = "00:05:00"
+end_time = "00:10:00"
 
 # The command
-# --download-sections: Tell yt-dlp to only grab a specific part
-# -f: select best video (up to 1080p) and best audio
 command = [
     "yt-dlp",
+    "--no-update",                                       # Suppresses the 90-day update warning
+    "--extractor-args", "youtube:player_client=web",     # Forces web client to bypass the 403 Forbidden error
     "--download-sections", f"*{start_time}-{end_time}",
     "-f", "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best",
     "--merge-output-format", "mp4",
-    "--force-keyframes-at-cuts", # Ensures the cut starts exactly at 00:00:00
+    "--force-keyframes-at-cuts",                         # Ensures the cut starts exactly on time
     url,
     "-o", output_name
 ]

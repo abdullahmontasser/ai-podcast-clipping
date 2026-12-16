@@ -5,18 +5,18 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "~/lib/utils"
 
 const badgeVariants = cva(
-  "inline-flex items-center justify-center rounded-full border px-3 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-widest-xs w-fit whitespace-nowrap shrink-0 [&>svg]:size-3.5 gap-1.5 [&>svg]:pointer-events-none focus-visible:border-primary focus-visible:ring-primary/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-all duration-300 overflow-hidden",
+  "inline-flex items-center justify-center rounded-md border px-2.5 py-0.5 text-[11px] font-mono font-medium uppercase tracking-wider w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1.5 [&>svg]:pointer-events-none focus-visible:border-primary focus-visible:ring-primary/40 focus-visible:ring-2 aria-invalid:ring-destructive/20 aria-invalid:border-destructive transition-colors duration-150 overflow-hidden",
   {
     variants: {
       variant: {
         default:
-          "border-primary/20 bg-primary/10 text-primary shadow-[inset_0_0_10px_rgba(124,58,237,0.1)] [a&]:hover:bg-primary/20 [a&]:hover:border-primary/40",
+          "border-primary/35 bg-primary/10 text-primary [a&]:hover:bg-primary/20",
         secondary:
-          "border-white/5 bg-secondary/40 text-secondary-foreground backdrop-blur-md [a&]:hover:bg-secondary/60",
+          "border-border bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/80",
         destructive:
-          "border-destructive/20 bg-destructive/10 text-destructive-foreground [a&]:hover:bg-destructive/20",
+          "border-destructive/40 bg-destructive/15 text-red-300 [a&]:hover:bg-destructive/25",
         outline:
-          "border-white/10 text-muted-foreground [a&]:hover:border-primary/50 [a&]:hover:text-primary [a&]:hover:bg-primary/5",
+          "border-border text-muted-foreground bg-transparent [a&]:hover:border-foreground/30 [a&]:hover:text-foreground",
       },
     },
     defaultVariants: {
