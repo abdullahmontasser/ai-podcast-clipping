@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1040" viewBox="0 0 1200 1040" role="img" aria-labelledby="title desc">
+<title id="title">System architecture — control, media, and payment paths</title><desc id="desc">Browser exchanges media directly with S3 and requests with Next.js. Next.js uses Prisma and dispatches Inngest. Credit-gated Inngest calls the bearer-authenticated Modal worker, lists S3 outputs and persists records. Modal uses S3 and Gemini. Stripe sends verified payment webhooks to Next.js.</desc>
+<defs><marker id="arrow-light-systemarchitecturecontrolmediaan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="#3e5d14" stroke-width="1.5"/></marker><marker id="arrow-light-systemarchitecturecontrolmediaan-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="#285b8c" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif} .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}</style>
+<rect x="0" y="0" width="1200" height="1040" rx="20" fill="#f3f2e9" opacity="1"/>
+<text x="48" y="61" font-size="38" font-weight="750" fill="#1c2316" letter-spacing="-1.2">A web workflow. A GPU pipeline.</text>
+<text x="48" y="97" font-size="23" font-weight="400" fill="#535e48">Control travels through the app. Media travels through S3.</text>
+<rect x="48" y="158" width="286" height="128" rx="12" fill="#ffffff" opacity="1" stroke="#b9c3ac" stroke-width="1.5"/>
+<text x="70" y="195" font-size="26" font-weight="700" fill="#1c2316" letter-spacing="-0.6">Browser</text>
+<text x="70" y="227" font-size="20" font-weight="400" fill="#535e48">Upload · preview · download</text>
+<rect x="448" y="158" width="294" height="128" rx="12" fill="#ffffff" opacity="1" stroke="#b9c3ac" stroke-width="1.5"/>
+<text x="470" y="195" font-size="26" font-weight="700" fill="#1c2316" letter-spacing="-0.6">Next.js 15</text>
+<text x="470" y="227" font-size="20" font-weight="400" fill="#535e48">Auth · Server Actions · UI</text>
+<rect x="855" y="158" width="297" height="128" rx="12" fill="#ffffff" opacity="1" stroke="#b9c3ac" stroke-width="1.5"/>
+<text x="877" y="195" font-size="26" font-weight="700" fill="#1c2316" letter-spacing="-0.6">Stripe</text>
+<text x="877" y="227" font-size="20" font-weight="400" fill="#535e48">One-time Checkout</text>
+<path d="M 335 209 H 442" fill="none" stroke="#3e5d14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-light-systemarchitecturecontrolmediaan)"/>
+<text x="390" y="196" font-size="16" font-weight="400" fill="#535e48" text-anchor="middle">requests</text>
+<path d="M 448 252 H 340" fill="none" stroke="#b9c3ac" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-light-systemarchitecturecontrolmediaan)"/>
+<text x="390" y="275" font-size="16" font-weight="400" fill="#535e48" text-anchor="middle">signed URLs</text>
+<path d="M 744 209 H 849" fill="none" stroke="#3e5d14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-light-systemarchitecturecontrolmediaan)"/>
+<text x="798" y="195" font-size="16" font-weight="400" fill="#535e48" text-anchor="middle">Checkout</text>
+<path d="M 855 252 H 749" fill="none" stroke="#285b8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-light-systemarchitecturecontrolmediaan-blue)"/>
+<text x="798" y="276" font-size="16" font-weight="400" fill="#285b8c" text-anchor="middle">webhook</text>
+<path d="M 700 289 V 345 H 1004 V 400" fill="none" stroke="#3e5d14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-light-systemarchitecturecontrolmediaan)"/>
+<text x="866" y="332" font-size="18" font-weight="400" fill="#535e48" text-anchor="middle">Prisma</text>
+<rect x="448" y="407" width="294" height="158" rx="12" fill="#e1edcb" opacity="1" stroke="#3e5d14" stroke-width="1.5"/>
+<text x="470" y="444" font-size="26" font-weight="700" fill="#1c2316" letter-spacing="-0.6">Inngest</text>
+<text x="470" y="476" font-size="20" font-weight="400" fill="#535e48">Check credits → process</text>
+<text x="470" y="503" font-size="20" font-weight="400" fill="#535e48">Discover clips → persist</text>
+<text x="470" y="547" font-size="17" font-weight="400" fill="#3e5d14" class="mono">one run / user</text>
+<path d="M 594 289 V 400" fill="none" stroke="#3e5d14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-light-systemarchitecturecontrolmediaan)" stroke-dasharray="7 7"/>
+<text x="574" y="345" font-size="18" font-weight="400" fill="#535e48" text-anchor="end">event</text>
+<path d="M 744 477 H 849" fill="none" stroke="#3e5d14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-light-systemarchitecturecontrolmediaan)"/>
+<text x="797" y="460" font-size="16" font-weight="400" fill="#535e48" text-anchor="middle">read/write</text>
+<rect x="48" y="407" width="286" height="158" rx="12" fill="#ffffff" opacity="1" stroke="#b9c3ac" stroke-width="1.5"/>
+<text x="70" y="444" font-size="26" font-weight="700" fill="#1c2316" letter-spacing="-0.6">AWS S3</text>
+<text x="70" y="476" font-size="20" font-weight="400" fill="#535e48">Original MP4 + clip MP4s</text>
+<text x="70" y="503" font-size="20" font-weight="400" fill="#535e48">Stored under UUID prefix</text>
+<path d="M 190 288 V 400" fill="none" stroke="#3e5d14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-light-systemarchitecturecontrolmediaan)"/>
+<text x="210" y="330" font-size="17" font-weight="400" fill="#535e48">Direct PUT upload</text>
+<text x="210" y="355" font-size="17" font-weight="400" fill="#535e48">GET playback</text>
+<path d="M 446 477 H 340" fill="none" stroke="#3e5d14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-light-systemarchitecturecontrolmediaan)"/>
+<text x="392" y="461" font-size="16" font-weight="400" fill="#535e48" text-anchor="middle">list outputs</text>
+<rect x="448" y="704" width="294" height="159" rx="12" fill="#e1edcb" opacity="1" stroke="#3e5d14" stroke-width="1.5"/>
+<text x="470" y="741" font-size="26" font-weight="700" fill="#1c2316" letter-spacing="-0.6">Modal · L40S</text>
+<text x="470" y="773" font-size="20" font-weight="400" fill="#535e48">WhisperX · active speaker</text>
+<text x="470" y="800" font-size="20" font-weight="400" fill="#535e48">Vertical render · subtitles</text>
+<text x="470" y="845" font-size="17" font-weight="400" fill="#3e5d14" class="mono">Python 3.12 · CUDA</text>
+<path d="M 594 568 V 697" fill="none" stroke="#3e5d14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-light-systemarchitecturecontrolmediaan)"/>
+<text x="615" y="605" font-size="17" font-weight="400" fill="#535e48">Credits &gt; 0</text>
+<text x="615" y="630" font-size="17" font-weight="400" fill="#535e48">POST s3_key + bearer token</text>
+<text x="615" y="655" font-size="17" font-weight="400" fill="#535e48">Wait for HTTP completion</text>
+<path d="M 446 774 H 190 V 572" fill="none" stroke="#3e5d14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-light-systemarchitecturecontrolmediaan)"/>
+<text x="213" y="662" font-size="18" font-weight="400" fill="#535e48">Download source</text>
+<text x="213" y="689" font-size="18" font-weight="400" fill="#535e48">Upload rendered clips</text>
+<rect x="855" y="704" width="297" height="159" rx="12" fill="#ffffff" opacity="1" stroke="#b9c3ac" stroke-width="1.5"/>
+<text x="877" y="741" font-size="26" font-weight="700" fill="#1c2316" letter-spacing="-0.6">Gemini API</text>
+<text x="877" y="773" font-size="20" font-weight="400" fill="#535e48">Transcript in</text>
+<text x="877" y="800" font-size="20" font-weight="400" fill="#535e48">Timestamp proposals out</text>
+<path d="M 744 776 H 849" fill="none" stroke="#3e5d14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-light-systemarchitecturecontrolmediaan)"/>
+<text x="797" y="757" font-size="17" font-weight="400" fill="#535e48" text-anchor="middle">select</text>
+<rect x="855" y="407" width="297" height="158" rx="12" fill="#ffffff" opacity="1" stroke="#b9c3ac" stroke-width="1.5"/>
+<text x="877" y="444" font-size="26" font-weight="700" fill="#1c2316" letter-spacing="-0.6">PostgreSQL</text>
+<text x="877" y="476" font-size="20" font-weight="400" fill="#535e48">Users · uploads · clips</text>
+<text x="877" y="503" font-size="20" font-weight="400" fill="#535e48">Credits · paid-event IDs</text>
+<path d="M 48 916 H 1152" fill="none" stroke="#b9c3ac" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 48 945 H 91" fill="none" stroke="#3e5d14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-light-systemarchitecturecontrolmediaan)"/>
+<text x="107" y="951" font-size="18" font-weight="400" fill="#535e48">HTTP / storage / database operations</text>
+<path d="M 536 945 H 579" fill="none" stroke="#3e5d14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-light-systemarchitecturecontrolmediaan)" stroke-dasharray="7 7"/>
+<text x="595" y="951" font-size="18" font-weight="400" fill="#535e48">Event dispatch</text>
+<path d="M 847 945 H 890" fill="none" stroke="#285b8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="906" y="951" font-size="18" font-weight="400" fill="#535e48">Payment callback</text>
+<path d="M 48 983 H 1152" fill="none" stroke="#b9c3ac" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="1015" font-size="17" font-weight="400" fill="#535e48">Logical service view. Arrows label requests; media reads return bytes over the same storage connection.</text>
+<text x="1152" y="1015" font-size="14" font-weight="400" fill="#535e48" letter-spacing="1.2" text-anchor="end">AI PODCAST CLIPPER</text>
+</svg>

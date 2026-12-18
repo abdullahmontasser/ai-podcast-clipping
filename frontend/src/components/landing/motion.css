@@ -1,0 +1,342 @@
+/* One vocabulary: a decisive cut, a tracking frame, a restrained spring. */
+.editorial-home {
+  --motion-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-cut: cubic-bezier(0.22, 0.75, 0.2, 1);
+}
+.magnetic-link {
+  display: inline-flex;
+  border-radius: 999px;
+}
+.magnetic-face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.cut-actions .magnetic-link {
+  padding: 0;
+  background: transparent;
+}
+.cut-actions .magnetic-face {
+  padding: 13px 21px;
+  gap: 12px;
+  border-radius: inherit;
+  background: var(--studio-lime);
+  color: var(--studio-ink);
+}
+.cut-copy h1 > span {
+  clip-path: inset(-0.08em -0.02em);
+}
+.cut-copy h1 i {
+  display: inline-block;
+  font-style: normal;
+  white-space: pre;
+}
+.hero-product-depth {
+  position: absolute;
+  inset: 0;
+}
+.hero-speaker-strip {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 200%;
+  display: flex;
+}
+.hero-speaker-cell {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  flex-shrink: 0;
+}
+.cut-art[data-speaker="b"] .hero-speaker-strip {
+  transform: translateX(-50%);
+}
+.cut-art .source-crop {
+  left: 10%;
+}
+.cut-art[data-speaker="b"] .source-crop {
+  transform: translateX(158.62069%);
+}
+.clip-poster {
+  position: relative;
+}
+.clip-poster-wave {
+  position: relative;
+}
+.clip-poster-wave::after {
+  content: "";
+  position: absolute;
+  inset-block: -6px;
+  left: 50%;
+  width: 2px;
+  background: currentColor;
+  opacity: 0;
+}
+.story-chapters {
+  --chapter-gap: 16px;
+  position: relative;
+  gap: var(--chapter-gap);
+}
+.story-chapters::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc((100% - var(--chapter-gap) * 2) / 3);
+  height: 2px;
+  background: var(--studio-lime);
+  transform: translateX(calc(var(--chapter) * (100% + var(--chapter-gap))));
+}
+.story-chapters button[aria-current="step"] {
+  border-bottom-color: transparent;
+}
+.story-speaker-picker {
+  position: relative;
+  isolation: isolate;
+}
+.story-speaker-picker::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc((100% - 4px) / 2);
+  background: var(--studio-lime);
+  border-radius: 6px;
+  z-index: -1;
+}
+.story-speaker-picker[data-speaker="hostB"]::before {
+  transform: translateX(calc(100% + 4px));
+}
+.story-scene .story-speaker-picker button[aria-pressed="true"] {
+  background: transparent;
+  border-color: transparent;
+}
+.story-scene .story-chapters button[aria-current="step"] {
+  border-bottom-color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-home header .group:hover > span[aria-hidden] > span {
+    transform: none;
+  }
+}
+.editorial-home .editorial-accordion .accordion-content {
+  animation: none;
+}
+html[data-moment-transition]::view-transition-group(root),
+html[data-moment-transition]::view-transition-old(root),
+html[data-moment-transition]::view-transition-new(root) {
+  animation: none;
+}
+html[data-moment-transition]::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+html[data-moment-transition]::view-transition-group(moment-title) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+html[data-moment-transition]::view-transition-old(moment-title),
+html[data-moment-transition]::view-transition-new(moment-title) {
+  height: 100%;
+  mix-blend-mode: normal;
+  animation-duration: 180ms;
+}
+@media (max-width: 1023px) {
+  .story-chapters {
+    --chapter-gap: 8px;
+  }
+}
+@media (max-width: 1000px) {
+  .cut-actions .magnetic-face {
+    padding: 12px 14px;
+    gap: 7px;
+  }
+}
+@media (max-width: 350px) {
+  .cut-actions .magnetic-face {
+    padding-inline: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cut-copy h1 i {
+    animation: glyph-cut 620ms var(--motion-out) var(--glyph-delay) backwards;
+  }
+  .cut-front {
+    animation: clip-seat 780ms var(--motion-out) both;
+  }
+  .hero-speaker-strip,
+  .source-crop {
+    transition: transform 560ms var(--motion-cut);
+  }
+  .cut-switch svg {
+    transition: rotate 400ms var(--motion-out);
+  }
+  .cut-art[data-speaker="b"] .cut-switch svg {
+    rotate: 180deg;
+  }
+  .cut-art .frame-focus {
+    transition: scale 400ms var(--motion-out);
+  }
+  .cut-art[data-speaker="b"] .frame-focus {
+    scale: 0.94;
+  }
+  .story-chapters::after,
+  .story-speaker-picker::before {
+    transition: transform 380ms var(--motion-out);
+  }
+  .story-caption-word {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      scale 150ms var(--motion-out),
+      fill 150ms;
+  }
+  .story-caption-word[data-current="true"] {
+    scale: 1.04;
+  }
+  .story-restart svg {
+    transition: rotate 350ms var(--motion-out);
+  }
+  .story-restart:is(:hover, :focus-visible) svg {
+    rotate: -50deg;
+  }
+  .magnetic-face > svg {
+    transition: translate 240ms var(--motion-out);
+  }
+  .magnetic-link:is(:hover, :focus-visible) .magnetic-face > svg {
+    translate: 3px 0;
+  }
+  .magnetic-link:active .magnetic-face {
+    scale: 0.97;
+  }
+  .magnetic-face {
+    transition: scale 150ms var(--motion-out);
+  }
+  .editorial-home nav[aria-label="Primary navigation"] a {
+    position: relative;
+  }
+  .editorial-home nav[aria-label="Primary navigation"] a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 5px;
+    height: 1px;
+    background: var(--studio-lime);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms var(--motion-out);
+  }
+  .editorial-home
+    nav[aria-label="Primary navigation"]
+    a:is(:hover, :focus-visible)::after {
+    transform: scaleX(1);
+  }
+  #mobile-nav:not([hidden]) {
+    animation: menu-cut 220ms var(--motion-out);
+  }
+  /* Native disclosure keeps keyboard behavior and works with Next 15's CSS parser. */
+  @supports (animation-timeline: view()) {
+    .cut-hero {
+      view-timeline-name: --hero-depth;
+    }
+    .hero-product-depth {
+      animation: hero-depth linear both;
+      animation-timeline: --hero-depth;
+      animation-range: exit 0% exit 100%;
+    }
+    .landing-cta {
+      view-timeline-name: --cta-depth;
+    }
+    .cta-depth {
+      animation: cta-depth linear both;
+      animation-timeline: --cta-depth;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .magnetic-face {
+    translate: calc(var(--motion-x, 0) * 7px) calc(var(--motion-y, 0) * 5px);
+  }
+  .cut-front {
+    translate: calc(var(--motion-x, 0) * 11px) calc(var(--motion-y, 0) * 8px);
+    rotate: calc(var(--motion-x, 0) * 2deg);
+  }
+  .cut-back {
+    translate: calc(var(--motion-x, 0) * -6px) calc(var(--motion-y, 0) * -4px);
+  }
+  .cut-sticker {
+    translate: calc(var(--motion-x, 0) * 17px) calc(var(--motion-y, 0) * 12px);
+    rotate: calc(var(--motion-x, 0) * -5deg);
+  }
+  .hero-source-tape > div {
+    scale: 1 calc(1 + var(--motion-y, 0) * 0.12);
+  }
+  .clip-poster-caption {
+    translate: calc(var(--motion-x, 0) * 4px) calc(var(--motion-y, 0) * 3px);
+  }
+  .clip-poster-wave::after {
+    left: calc(50% + var(--motion-x, 0) * 48%);
+  }
+  .clip-poster:is(:hover, :focus-visible) .clip-poster-wave::after {
+    opacity: 1;
+  }
+  .clip-poster:is(:hover, :focus-visible) .clip-poster-wave i {
+    animation: waveform-pluck 420ms var(--motion-out) var(--wave-delay);
+  }
+  .cta-waveform {
+    translate: calc(var(--motion-x, 0) * 10px) 0;
+    scale: 1 calc(1 + var(--motion-y, 0) * 0.08);
+  }
+}
+@keyframes glyph-cut {
+  from {
+    transform: translateY(112%) rotate(5deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes clip-seat {
+  from {
+    transform: translate(18px, 20px) rotate(-2deg) scale(0.96);
+  }
+  to {
+    transform: rotate(-8deg);
+  }
+}
+@keyframes menu-cut {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes waveform-pluck {
+  0% {
+    transform: scaleY(1);
+  }
+  35% {
+    transform: scaleY(0.55);
+  }
+  70% {
+    transform: scaleY(1.2);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+@keyframes hero-depth {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(46px);
+  }
+}
+@keyframes cta-depth {
+  from {
+    transform: translateY(-20px);
+  }
+  to {
+    transform: translateY(20px);
+  }
+}

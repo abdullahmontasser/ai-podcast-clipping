@@ -1,0 +1,305 @@
+.story-scroll-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: start;
+}
+.story-sticky-content {
+  grid-area: 1 / 1;
+  min-width: 0;
+  align-self: start;
+  background: var(--studio-ink);
+  color: var(--studio-paper);
+  border-radius: 16px;
+  overflow: clip;
+  z-index: 2;
+}
+.story-scroll-track[data-pinned="true"] .story-sticky-content {
+  position: sticky;
+  top: 80px;
+}
+.story-scene {
+  padding: 16px 24px 0;
+}
+.story-chapters {
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid var(--studio-line);
+}
+.story-chapters button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  min-height: 48px;
+  border-bottom: 2px solid transparent;
+  font-size: 13px;
+  color: var(--studio-muted);
+  cursor: pointer;
+}
+.story-chapters button span {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.story-chapters button[aria-current="step"] {
+  color: var(--studio-lime);
+  border-color: var(--studio-lime);
+}
+.story-scene-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--studio-muted);
+  font-size: 11px;
+  padding-top: 20px;
+}
+.story-scene-meta span {
+  min-width: 0;
+}
+.story-scene-meta span:last-child {
+  flex-shrink: 0;
+}
+.story-morph {
+  position: relative;
+  height: clamp(240px, 42svh, 400px);
+}
+.story-morph svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.story-scene-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 8px 16px;
+}
+.story-speaker-picker {
+  display: flex;
+  gap: 4px;
+}
+.story-speaker-picker button,
+.story-compare {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.story-speaker-picker button {
+  color: var(--studio-muted);
+  border: 1px solid var(--studio-line);
+}
+.story-speaker-picker button[aria-pressed="true"] {
+  background: var(--studio-lime);
+  color: var(--studio-ink);
+  border-color: var(--studio-lime);
+}
+.story-compare {
+  color: var(--studio-lime);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.story-compare:disabled {
+  color: #919685;
+  cursor: default;
+  text-decoration: none;
+}
+.story-playback {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  border-top: 1px solid var(--studio-line);
+}
+.story-restart {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.story-scrubber {
+  flex: 1;
+  min-width: 0;
+}
+.story-scrubber label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--studio-muted);
+  font-size: 11px;
+}
+.story-scrubber label span {
+  font-variant-numeric: tabular-nums;
+}
+.story-scrubber input {
+  display: block;
+  width: 100%;
+  height: 28px;
+  accent-color: var(--studio-lime);
+  cursor: pointer;
+}
+.story-scroll-cue {
+  color: var(--studio-lime);
+  flex-shrink: 0;
+}
+.story-sticky-content :is(button, input):focus-visible {
+  outline: 2px solid var(--studio-lime);
+  outline-offset: 3px;
+}
+.story-scroll-steps {
+  grid-area: 1 / 2;
+  min-width: 0;
+}
+.story-scroll-step {
+  display: flex;
+  align-items: center;
+  padding-block: 28px;
+}
+.story-scroll-track[data-pinned="true"] .story-scroll-steps {
+  position: relative;
+  height: calc(var(--story-panel-height) + var(--story-distance));
+}
+.story-scroll-track[data-pinned="true"] .story-scroll-step {
+  position: absolute;
+  top: calc(
+    var(--story-panel-height) / 2 + var(--story-distance) * var(--step-position)
+  );
+  width: 100%;
+  transform: translateY(-50%);
+}
+.story-scroll-step:nth-child(1) {
+  --step-position: 0;
+}
+.story-scroll-step:nth-child(2) {
+  --step-position: 0.5;
+}
+.story-scroll-step:nth-child(3) {
+  --step-position: 0.84;
+}
+.story-step-number {
+  display: block;
+  margin-bottom: 20px;
+  color: #52612e;
+  font-size: 12px;
+  font-weight: 600;
+}
+.story-scroll-step h3 {
+  font-size: clamp(30px, 3.4vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-weight: 750;
+  text-wrap: balance;
+}
+.story-scroll-step p {
+  margin-top: 20px;
+  max-width: 32ch;
+  color: var(--surface-muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+.story-footnote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 24px;
+  color: var(--surface-muted);
+  font-size: 12px;
+}
+.story-footnote label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.story-footnote select {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid #74786a;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--studio-ink);
+  color-scheme: light;
+}
+@media (max-width: 1023px) {
+  .story-scroll-track {
+    display: block;
+  }
+  .story-scene {
+    padding: 8px 16px 0;
+  }
+  .story-chapters {
+    gap: 8px;
+  }
+  .story-chapters button {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .story-scene-meta {
+    font-size: 10px;
+    padding-top: 12px;
+  }
+  .story-morph {
+    height: clamp(190px, 30svh, 280px);
+  }
+  .story-scene-controls {
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+  .story-speaker-picker button,
+  .story-compare {
+    padding-inline: 8px;
+    font-size: 11px;
+  }
+  .story-playback {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .story-scroll-track[data-pinned="true"] .story-scroll-steps {
+    position: absolute;
+    inset: 0;
+    padding: 0 8px;
+  }
+  .story-scroll-track[data-pinned="true"] .story-scroll-step {
+    top: calc(
+      var(--story-panel-height) + var(--story-distance) * var(--step-position)
+    );
+    width: calc(100% - 16px);
+    transform: none;
+    align-items: start;
+    padding-top: 32px;
+  }
+  .story-step-number {
+    margin-bottom: 12px;
+  }
+  .story-scroll-step h3 {
+    font-size: 32px;
+  }
+  .story-scroll-step p {
+    margin-top: 12px;
+    font-size: 15px;
+    max-width: 36ch;
+  }
+  .story-footnote {
+    flex-direction: column;
+    align-items: start;
+    gap: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-scroll-track {
+    height: auto !important;
+  }
+  .story-sticky-content {
+    position: static !important;
+  }
+}

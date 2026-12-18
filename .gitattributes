@@ -1,0 +1,2 @@
+# Preserve upstream patch bytes, including CRLF and removed whitespace.
+backend/patches/*.patch -text -whitespace

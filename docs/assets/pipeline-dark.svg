@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1012" viewBox="0 0 1200 1012" role="img" aria-labelledby="title desc">
+<title id="title">The AI and media pipeline</title><desc id="desc">The transcript feeds both Gemini selection and caption timing. Validated intervals produce up to five cuts. Every cut is independently face-tracked, active-speaker scored, vertically rendered, captioned and uploaded.</desc>
+<defs><marker id="arrow-dark-theaiandmediapipeline" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="#d2fc62" stroke-width="1.5"/></marker><marker id="arrow-dark-theaiandmediapipeline-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="#a7c8ee" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif} .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}</style>
+<rect x="0" y="0" width="1200" height="1012" rx="20" fill="#121310" opacity="1"/>
+<text x="48" y="62" font-size="39" font-weight="750" fill="#f3f2e9" letter-spacing="-1.2">One transcript. Two jobs.</text>
+<text x="48" y="99" font-size="24" font-weight="400" fill="#b6bbae">Context for the cut. Timing for the captions.</text>
+<rect x="48" y="144" width="310" height="131" rx="12" fill="#1d2018" opacity="1" stroke="#454c3b" stroke-width="1.5"/>
+<text x="70" y="181" font-size="26" font-weight="700" fill="#f3f2e9" letter-spacing="-0.6">Extract audio</text>
+<text x="70" y="213" font-size="20" font-weight="400" fill="#b6bbae">Source MP4 → 16 kHz mono</text>
+<text x="70" y="240" font-size="20" font-weight="400" fill="#b6bbae">FFmpeg · PCM audio</text>
+<rect x="445" y="144" width="310" height="131" rx="12" fill="#29351b" opacity="1" stroke="#d2fc62" stroke-width="1.5"/>
+<text x="467" y="181" font-size="26" font-weight="700" fill="#f3f2e9" letter-spacing="-0.6">Transcribe + align</text>
+<text x="467" y="213" font-size="20" font-weight="400" fill="#b6bbae">WhisperX large-v2 · CUDA</text>
+<text x="467" y="240" font-size="20" font-weight="400" fill="#b6bbae">English word timestamps</text>
+<rect x="842" y="144" width="310" height="131" rx="12" fill="#1d2018" opacity="1" stroke="#454c3b" stroke-width="1.5"/>
+<text x="864" y="181" font-size="26" font-weight="700" fill="#f3f2e9" letter-spacing="-0.6">Propose moments</text>
+<text x="864" y="213" font-size="20" font-weight="400" fill="#b6bbae">Gemini reads the transcript</text>
+<text x="864" y="240" font-size="20" font-weight="400" fill="#b6bbae">Returns start / end JSON</text>
+<path d="M 361 210 H 438" fill="none" stroke="#d2fc62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-dark-theaiandmediapipeline)"/>
+<path d="M 758 210 H 835" fill="none" stroke="#d2fc62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-dark-theaiandmediapipeline)"/>
+<rect x="842" y="366" width="310" height="151" rx="12" fill="#1d2018" opacity="1" stroke="#454c3b" stroke-width="1.5"/>
+<text x="864" y="403" font-size="26" font-weight="700" fill="#f3f2e9" letter-spacing="-0.6">Validate intervals</text>
+<text x="864" y="435" font-size="20" font-weight="400" fill="#b6bbae">Finite, in-bounds timestamps</text>
+<text x="864" y="462" font-size="20" font-weight="400" fill="#b6bbae">30–60s · first five valid</text>
+<path d="M 996 278 V 359" fill="none" stroke="#d2fc62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-dark-theaiandmediapipeline)"/>
+<text x="1018" y="325" font-size="18" font-weight="400" fill="#b6bbae">proposals</text>
+<rect x="48" y="348" width="707" height="169" rx="12" fill="#29351b" opacity="1"/>
+<text x="72" y="386" font-size="27" font-weight="700" fill="#f3f2e9" letter-spacing="-0.6">Selection is language-led.</text>
+<text x="72" y="422" font-size="20" font-weight="400" fill="#b6bbae">The prompt asks for complete, non-overlapping Q&amp;A / stories.</text>
+<text x="72" y="452" font-size="20" font-weight="400" fill="#b6bbae">The code independently checks duration and timestamp bounds.</text>
+<text x="72" y="482" font-size="20" font-weight="400" fill="#b6bbae">No valid moment can mean no clip output.</text>
+<rect x="48" y="570" width="1104" height="290" rx="15" fill="none" opacity="1" stroke="#454c3b" stroke-width="1.5"/>
+<text x="600" y="609" font-size="25" font-weight="700" fill="#f3f2e9" letter-spacing="-0.6" text-anchor="middle">For each selected moment</text>
+<rect x="72" y="643" width="301" height="176" rx="12" fill="#1d2018" opacity="1" stroke="#454c3b" stroke-width="1.5"/>
+<text x="94" y="680" font-size="26" font-weight="700" fill="#f3f2e9" letter-spacing="-0.6">Cut + track</text>
+<text x="94" y="712" font-size="20" font-weight="400" fill="#b6bbae">FFmpeg segment extraction</text>
+<text x="94" y="739" font-size="20" font-weight="400" fill="#b6bbae">S3FD face tracks</text>
+<text x="94" y="766" font-size="20" font-weight="400" fill="#b6bbae">LR-ASD speaker scores</text>
+<rect x="461" y="643" width="301" height="176" rx="12" fill="#1d2018" opacity="1" stroke="#454c3b" stroke-width="1.5"/>
+<text x="483" y="680" font-size="26" font-weight="700" fill="#f3f2e9" letter-spacing="-0.6">Reframe</text>
+<text x="483" y="712" font-size="20" font-weight="400" fill="#b6bbae">Usable face → speaker crop</text>
+<text x="483" y="739" font-size="20" font-weight="400" fill="#b6bbae">Otherwise → blurred fill</text>
+<text x="483" y="766" font-size="20" font-weight="400" fill="#b6bbae">1080 × 1920 · 25 fps</text>
+<rect x="850" y="643" width="278" height="176" rx="12" fill="#1d2018" opacity="1" stroke="#454c3b" stroke-width="1.5"/>
+<text x="872" y="680" font-size="26" font-weight="700" fill="#f3f2e9" letter-spacing="-0.6">Caption + upload</text>
+<text x="872" y="712" font-size="20" font-weight="400" fill="#b6bbae">Word-timed ASS captions</text>
+<text x="872" y="739" font-size="20" font-weight="400" fill="#b6bbae">FFmpeg burns subtitles</text>
+<text x="872" y="766" font-size="20" font-weight="400" fill="#b6bbae">Clip MP4 → S3</text>
+<path d="M 996 520 V 544 H 222 V 635" fill="none" stroke="#d2fc62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-dark-theaiandmediapipeline)"/>
+<path d="M 376 728 H 454" fill="none" stroke="#d2fc62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-dark-theaiandmediapipeline)"/>
+<path d="M 765 728 H 843" fill="none" stroke="#d2fc62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-dark-theaiandmediapipeline)"/>
+<path d="M 600 278 V 298 H 24 V 886 H 989 V 825" fill="none" stroke="#d2fc62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-dark-theaiandmediapipeline)" stroke-dasharray="7 7"/>
+<text x="884" y="912" font-size="19" font-weight="400" fill="#d2fc62" text-anchor="middle">Aligned words → caption timings</text>
+<text x="48" y="912" font-size="19" font-weight="400" fill="#b6bbae">Speaker detection uses audio + face frames, independently of Gemini.</text>
+<path d="M 48 955 H 1152" fill="none" stroke="#454c3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="987" font-size="17" font-weight="400" fill="#b6bbae">The prompt requests non-overlap and sentence boundaries; the validator does not independently enforce them.</text>
+<text x="1152" y="987" font-size="14" font-weight="400" fill="#b6bbae" letter-spacing="1.2" text-anchor="end">AI PODCAST CLIPPER</text>
+</svg>

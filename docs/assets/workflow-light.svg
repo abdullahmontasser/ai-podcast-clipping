@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="353" viewBox="0 0 1200 353" role="img" aria-labelledby="title desc">
+<title id="title">From upload to review</title><desc id="desc">Upload directly to S3, queue a credit-checked job, process on Modal, then manually refresh to review signed clip playback.</desc>
+<defs><marker id="arrow-light-fromuploadtoreview" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="#3e5d14" stroke-width="1.5"/></marker><marker id="arrow-light-fromuploadtoreview-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="#285b8c" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif} .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}</style>
+<rect x="0" y="0" width="1200" height="353" rx="20" fill="#f3f2e9" opacity="1"/>
+<text x="48" y="58" font-size="35" font-weight="750" fill="#1c2316" letter-spacing="-1">One upload. Four handoffs.</text>
+<rect x="48" y="98" width="255" height="169" rx="12" fill="#ffffff" opacity="1" stroke="#b9c3ac" stroke-width="1.5"/>
+<text x="68" y="130" font-size="18" font-weight="700" fill="#3e5d14">1</text>
+<text x="68" y="169" font-size="29" font-weight="750" fill="#1c2316" letter-spacing="-0.8">Upload</text>
+<text x="68" y="208" font-size="19" font-weight="400" fill="#535e48">Browser → S3</text>
+<text x="68" y="235" font-size="19" font-weight="400" fill="#535e48">Presigned MP4 upload</text>
+<path d="M 306 181 H 326" fill="none" stroke="#3e5d14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-light-fromuploadtoreview)"/>
+<rect x="331" y="98" width="255" height="169" rx="12" fill="#ffffff" opacity="1" stroke="#b9c3ac" stroke-width="1.5"/>
+<text x="351" y="130" font-size="18" font-weight="700" fill="#3e5d14">2</text>
+<text x="351" y="169" font-size="29" font-weight="750" fill="#1c2316" letter-spacing="-0.8">Queue</text>
+<text x="351" y="208" font-size="19" font-weight="400" fill="#535e48">Inngest checks credits</text>
+<text x="351" y="235" font-size="19" font-weight="400" fill="#535e48">and calls the worker</text>
+<path d="M 589 181 H 609" fill="none" stroke="#3e5d14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-light-fromuploadtoreview)"/>
+<rect x="614" y="98" width="255" height="169" rx="12" fill="#e1edcb" opacity="1" stroke="#3e5d14" stroke-width="1.5"/>
+<text x="634" y="130" font-size="18" font-weight="700" fill="#3e5d14">3</text>
+<text x="634" y="169" font-size="29" font-weight="750" fill="#1c2316" letter-spacing="-0.8">Process</text>
+<text x="634" y="208" font-size="19" font-weight="400" fill="#535e48">Modal transcribes,</text>
+<text x="634" y="235" font-size="19" font-weight="400" fill="#535e48">reframes, and captions</text>
+<path d="M 872 181 H 892" fill="none" stroke="#3e5d14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-light-fromuploadtoreview)"/>
+<rect x="897" y="98" width="255" height="169" rx="12" fill="#ffffff" opacity="1" stroke="#b9c3ac" stroke-width="1.5"/>
+<text x="917" y="130" font-size="18" font-weight="700" fill="#3e5d14">4</text>
+<text x="917" y="169" font-size="29" font-weight="750" fill="#1c2316" letter-spacing="-0.8">Review</text>
+<text x="917" y="208" font-size="19" font-weight="400" fill="#535e48">Refresh the dashboard</text>
+<text x="917" y="235" font-size="19" font-weight="400" fill="#535e48">Preview / download</text>
+<path d="M 48 296 H 1152" fill="none" stroke="#b9c3ac" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="328" font-size="17" font-weight="400" fill="#535e48">The web request hands off the work. Inngest waits for Modal before it records the outputs.</text>
+<text x="1152" y="328" font-size="14" font-weight="400" fill="#535e48" letter-spacing="1.2" text-anchor="end">AI PODCAST CLIPPER</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="594" viewBox="0 0 1200 594" role="img" aria-labelledby="title desc">
+<title id="title">Follow the speaker. Keep the words.</title><desc id="desc">Tracking and caption schematics. A nonnegative highest smoothed face score selects a crop; no usable score selects the blurred-background fallback. Subtitles are grouped from word timings.</desc>
+<defs><marker id="arrow-dark-followthespeakerkeepthewords" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="#d2fc62" stroke-width="1.5"/></marker><marker id="arrow-dark-followthespeakerkeepthewords-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="#a7c8ee" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif} .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}</style>
+<rect x="0" y="0" width="1200" height="594" rx="20" fill="#121310" opacity="1"/>
+<text x="48" y="62" font-size="35" font-weight="750" fill="#f3f2e9" letter-spacing="-1">Keep the speaker in frame.</text>
+<text x="700" y="62" font-size="35" font-weight="750" fill="#f3f2e9" letter-spacing="-1">Words, in time.</text>
+<rect x="48" y="101" width="602" height="293" rx="12" fill="#1d2018" opacity="1" stroke="#454c3b" stroke-width="1.5"/>
+<text x="70" y="132" font-size="19" font-weight="400" fill="#b6bbae">Landscape source</text>
+<path d="M 70 335 H 625" fill="none" stroke="#454c3b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="133" y="158" width="138" height="187" rx="3" fill="#121310" opacity="1" stroke="#454c3b" stroke-width="1.5"/>
+<circle cx="202" cy="212" r="27" fill="none" stroke="#454c3b" stroke-width="2"/>
+<path d="M 159 304 V 291 Q 159 258 202 258 Q 245 258 245 291 V 304" fill="none" stroke="#454c3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="202" y="376" font-size="18" font-weight="400" fill="#b6bbae" text-anchor="middle">Other face</text>
+<rect x="399" y="158" width="138" height="187" rx="3" fill="#29351b" opacity="1" stroke="#d2fc62" stroke-width="1.5"/>
+<circle cx="468" cy="212" r="27" fill="none" stroke="#d2fc62" stroke-width="2"/>
+<path d="M 425 304 V 291 Q 425 258 468 258 Q 511 258 511 291 V 304" fill="none" stroke="#d2fc62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="468" y="376" font-size="18" font-weight="400" fill="#d2fc62" text-anchor="middle">Active speaker</text>
+<rect x="396" y="145" width="145" height="211" rx="2" fill="none" opacity="1" stroke="#d2fc62" stroke-width="1.5" stroke-dasharray="7 6"/>
+<path d="M 552 245 H 677" fill="none" stroke="#d2fc62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-dark-followthespeakerkeepthewords)"/>
+<rect x="700" y="101" width="244" height="348" rx="12" fill="#29351b" opacity="1" stroke="#d2fc62" stroke-width="1.5"/>
+<text x="722" y="135" font-size="18" font-weight="400" fill="#b6bbae">Vertical output</text>
+<rect x="725.0" y="201.46" width="3.45" height="10.08" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="732.19" y="176.61" width="3.45" height="59.77" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="739.37" y="192.81" width="3.45" height="27.38" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="746.56" y="187.4" width="3.45" height="38.2" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="753.74" y="193.86" width="3.45" height="25.29" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="760.93" y="199.75" width="3.45" height="13.5" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="768.11" y="197.3" width="3.45" height="18.4" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="775.3" y="199.53" width="3.45" height="13.94" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="782.48" y="183.45" width="3.45" height="46.1" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="789.67" y="196.12" width="3.45" height="20.76" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="796.85" y="178.18" width="3.45" height="56.63" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="804.04" y="185.72" width="3.45" height="41.56" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="811.22" y="184.78" width="3.45" height="43.44" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="818.41" y="183.0" width="3.45" height="46.99" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="825.59" y="196.25" width="3.45" height="20.5" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="832.78" y="192.16" width="3.45" height="28.68" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="839.96" y="201.32" width="3.45" height="10.35" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="847.15" y="195.96" width="3.45" height="21.09" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="854.33" y="195.6" width="3.45" height="21.79" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="861.52" y="186.66" width="3.45" height="39.68" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="868.7" y="183.49" width="3.45" height="46.03" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="875.89" y="189.11" width="3.45" height="34.78" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="883.07" y="176.26" width="3.45" height="60.48" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="890.26" y="199.16" width="3.45" height="14.68" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="897.44" y="180.95" width="3.45" height="51.1" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="904.63" y="196.91" width="3.45" height="19.18" rx="2" fill="#d2fc62" opacity="1"/>
+<rect x="911.81" y="194.32" width="3.45" height="24.36" rx="2" fill="#d2fc62" opacity="1"/>
+<text x="722" y="299" font-size="35" font-weight="750" fill="#f3f2e9" letter-spacing="-1">A thought</text>
+<text x="722" y="342" font-size="35" font-weight="750" fill="#f3f2e9" letter-spacing="-1">worth</text>
+<text x="722" y="385" font-size="35" font-weight="750" fill="#d2fc62" letter-spacing="-1">sharing.</text>
+<path d="M 960 273 H 1145" fill="none" stroke="#454c3b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="970" y="250" width="45" height="18" rx="3" fill="#d2fc62" opacity="1"/>
+<rect x="1020" y="230" width="58" height="18" rx="3" fill="#d2fc62" opacity="1"/>
+<rect x="1085" y="245" width="47" height="18" rx="3" fill="#d2fc62" opacity="1"/>
+<text x="970" y="315" font-size="19" font-weight="400" fill="#b6bbae">Word-aligned</text>
+<text x="970" y="342" font-size="19" font-weight="400" fill="#b6bbae">timestamps.</text>
+<text x="970" y="369" font-size="19" font-weight="400" fill="#b6bbae">Up to five words</text>
+<text x="970" y="396" font-size="19" font-weight="400" fill="#b6bbae">per caption.</text>
+<text x="48" y="439" font-size="22" font-weight="400" fill="#b6bbae">No usable face score?</text>
+<text x="48" y="470" font-size="22" font-weight="400" fill="#b6bbae">Center the source over a blurred background.</text>
+<text x="700" y="493" font-size="19" font-weight="400" fill="#b6bbae">Sample caption · burned into the MP4</text>
+<path d="M 48 537 H 1152" fill="none" stroke="#454c3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="569" font-size="17" font-weight="400" fill="#b6bbae">Schematic illustration. The production renderer uses real video frames and aligned transcript words.</text>
+<text x="1152" y="569" font-size="14" font-weight="400" fill="#b6bbae" letter-spacing="1.2" text-anchor="end">AI PODCAST CLIPPER</text>
+</svg>
