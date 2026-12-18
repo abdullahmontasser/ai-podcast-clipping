@@ -1,19 +1,161 @@
-# OS Junk
-.DS_Store
-Thumbs.db
+# Environment files: commit sanitized templates only.
+.env
+.env.*
+*.env
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.template
 
-# Root Node modules
+# Credentials, private keys, and local cloud configuration.
+.secrets/
+secrets/
+credentials.json
+service-account*.json
+*-credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+.netrc
+.npmrc.local
+.pypirc
+.aws/
+.azure/
+.kube/
+.config/gcloud/
+.docker/config.json
+.modal/
+
+# Node dependencies and package-manager caches. Keep package lockfiles.
 node_modules/
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/install-state.gz
+.pnp.*
 
-# Videos (Make sure to ignore them at the root level too)
+# Next.js and other generated build/deployment output.
+.next/
+out/
+build/
+dist/
+.vercel/
+.netlify/
+.inngest/
+.turbo/
+.swc/
+.parcel-cache/
+.cache/
+*.tsbuildinfo
+next-env.d.ts
+
+# Python environments, bytecode, packaging, and tool caches.
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.eggs/
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+
+# Test reports and coverage.
+coverage/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+junit.xml
+playwright-report/
+test-results/
+
+# Local databases and backups. Keep Prisma schemas and SQL migrations.
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite3-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.dump
+*.sql.gz
+*.sql.bak
+
+# Downloaded/processed videos and incomplete downloads.
 *.mp4
 *.mov
 *.avi
 *.mkv
 *.part
-# Temporary video files
-*.part
-backend/.temp_*
+*.ytdl
+/uploads/
+/outputs/
+/backend/uploads/
+/backend/outputs/
+/backend/downloads/
+/backend/temp/
+/backend/tmp/
+/backend/.temp_*
 
-# macOS
+# Logs, scratch files, and editor recovery files.
+*.log
+*.log.*
+*.pid
+*.pid.lock
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.swp
+*.swo
+*~
+/tmp/
+/temp/
+.eslintcache
+.stylelintcache
+
+# Local infrastructure state and saved plans.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# Local agent settings, cached builds, and visual review captures.
+# Keep AGENTS.md, CLAUDE.md, documentation, and intentional docs/assets/.
+.agents/
+.codex/
+.claude/
+.opencode/
+.impeccable/
+
+# OS/editor metadata.
 .DS_Store
+._*
+.AppleDouble/
+.LSOverride
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.code-workspace
